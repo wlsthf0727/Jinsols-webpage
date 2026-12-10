@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY LIFE OS | 개인 올인원 대시보드</title>
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-card: #121826;
+      --bg-sub: #1a2234;
+      --bg-input: #0f1522;
+      --border: #263147;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --green: #10b981;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand h1 span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-clock {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-sub);
+      color: var(--text-primary);
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: #222d44;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.danger {
+      color: var(--red);
+      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    button.danger:hover {
+      background: rgba(244, 63, 94, 0.18);
+    }
+
+    /* Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Part-time Section */
+    .wage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg-sub);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .control-group input[type="number"] {
+      width: 105px;
+      text-align: right;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-sub);
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+
+    .schedule-row.active {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .time-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .time-inputs input[type="time"] {
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+
+    .hours-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .schedule-row.active .hours-tag {
+      color: var(--accent);
+    }
+
+    /* Asset & Stock Section */
+    .cash-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-sub);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .asset-bar-wrap {
+      margin-bottom: 16px;
+    }
+
+    .asset-bar {
+      height: 10px;
+      background: var(--bg-sub);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 6px;
+    }
+
+    .bar-cash {
+      background: var(--green);
+      transition: width 0.3s ease;
+    }
+
+    .bar-stock {
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .bar-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .stock-form {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .stock-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stock-form button {
+        grid-column: span 2;
+      }
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.76rem;
+    }
+
+    .profit-pos { color: var(--green); font-weight: 600; }
+    .profit-neg { color: var(--red); font-weight: 600; }
+
+    /* Alarm Section */
+    .alarm-notice {
+      font-size: 0.78rem;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 9px 12px;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+
+    .alarm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alarm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--bg-sub);
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+
+    .alarm-row.enabled {
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    .alarm-day {
+      font-weight: 700;
+      font-size: 0.88rem;
+      width: 52px;
+    }
+
+    .alarm-day.today {
+      color: var(--purple);
+    }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 22px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2b364d;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--purple);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Goals Section */
+    .goal-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .goal-form input {
+      flex: 1;
+    }
+
+    .goal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .goal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-sub);
+      border-radius: 10px;
+    }
+
+    .goal-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Alarm Ringing Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--purple);
+      box-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
+      border-radius: 18px;
+      padding: 28px 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-box h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      color: var(--purple);
+    }
+
+    .modal-box p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1><span class="dot"></span> MY LIFE OS</h1>
+        <p>알바 일정 · 주식 & 자산 · 꿈 로드맵 · 요일별 기상 알람</p>
+      </div>
+      <div class="header-actions">
+        <div class="live-clock" id="liveClock">--:--:--</div>
+        <button onclick="exportData()">데이터 백업</button>
+        <button onclick="document.getElementById('importFile').click()">불러오기</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+        <button class="danger" onclick="resetAllData()">초기화</button>
+      </div>
+    </header>
+
+    <!-- 상단 요약 카드 -->
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">
+          <span>월 예상 알바 급여</span>
+          <span class="badge" id="weeklyHoursBadge">주 0시간</span>
+        </div>
+        <div class="summary-value" id="monthlyPaySummary">0원</div>
+        <div class="summary-sub" id="weeklyPaySub">주급 0원 (4.345주 기준)</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-label">
+          <span>총 자산 (현금 + 주식)</span>
+          <span class="badge" id="stockReturnBadge">0.0%</span>
+        </div>
+        <div class="summary-value" id="totalAssetSummary">0원</div>
+        <div class="summary-sub" id="assetBreakdownSub">현금 0원 · 주식 0원</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-label">
+          <span>다음 기상 알람</span>
+          <span class="badge" id="alarmCountdownBadge">대기 중</span>
+        </div>
+        <div class="summary-value" id="nextAlarmSummary">설정 없음</div>
+        <div class="summary-sub" id="todayAlarmSub">오늘 요일 알람 확인</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-label">
+          <span>꿈 & 목표 달성률</span>
+          <span class="badge" id="goalCountBadge">0 / 0</span>
+        </div>
+        <div class="summary-value" id="goalPercentSummary">0%</div>
+        <div class="summary-sub">목표를 하나씩 체크해 나가세요</div>
+      </div>
+    </section>
+
+    <!-- 메인 그리드 -->
+    <main class="main-grid">
+      <!-- 왼쪽 열: 알바 일정 + 주식/자산 -->
+      <div class="stack">
+        <!-- 알바 일정 & 급여 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">📅 알바 일정 & 급여 계산기</div>
+          </div>
+
+          <div class="wage-controls">
+            <div class="control-group">
+              <label for="hourlyWage">시급(원)</label>
+              <input type="number" id="hourlyWage" min="0" step="10" oninput="updateWageSettings()" />
+            </div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="includeHolidayPay" onchange="updateWageSettings()" />
+              주휴수당 자동 포함 (주 15시간 이상)
+            </label>
+          </div>
+
+          <div class="schedule-list" id="scheduleList"></div>
+        </section>
+
+        <!-- 자산 & 보유 주식 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">💰 현금 자산 & 보유 주식</div>
+          </div>
+
+          <div class="cash-box">
+            <div class="control-group">
+              <label for="cashAssetInput">현금·예적금 자산(원)</label>
+              <input type="number" id="cashAssetInput" min="0" step="10000" style="width:150px; text-align:right;" oninput="updateCashAsset()" />
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-secondary);">
+              주식 평가손익: <span id="stockProfitTotal">0원</span>
+            </div>
+          </div>
+
+          <div class="asset-bar-wrap">
+            <div class="asset-bar">
+              <div class="bar-cash" id="barCash" style="width:50%"></div>
+              <div class="bar-stock" id="barStock" style="width:50%"></div>
+            </div>
+            <div class="bar-legend">
+              <span id="cashRatioText">현금 0%</span>
+              <span id="stockRatioText">주식 0%</span>
+            </div>
+          </div>
+
+          <div class="stock-form">
+            <input type="text" id="stockName" placeholder="종목명 (예: SK하이닉스)" />
+            <input type="number" id="stockQty" placeholder="수량" min="0" step="any" />
+            <input type="number" id="stockAvg" placeholder="평균단가(원)" min="0" step="any" />
+            <input type="number" id="stockCur" placeholder="현재가(원)" min="0" step="any" />
+            <button class="primary" onclick="addStock()">추가</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>종목명</th>
+                  <th>수량</th>
+                  <th>평단가</th>
+                  <th>현재가</th>
+                  <th>평가금액</th>
+                  <th>수익률</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- 오른쪽 열: 요일별 기상 알람 + 꿈/목표 -->
+      <div class="stack">
+        <!-- 요일별 기상 알람 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">⏰ 요일별 기상 알람</div>
+            <button class="primary" onclick="testAlarmSound()">알람음 테스트</button>
+          </div>
+
+          <div class="alarm-notice">
+            브라우저 탭이 열려 있을 때 설정 시각이 되면 알람음이 울립니다. 화면이 꺼진 상태에서도 확실한 기상을 원하시면 스마트폰 기본 알람과 함께 사용하세요.
+          </div>
+
+          <div class="alarm-list" id="alarmList"></div>
+        </section>
+
+        <!-- 꿈 & 목표 트래커 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">🚀 나의 꿈 & 목표 로드맵</div>
+          </div>
+
+          <div class="goal-form">
+            <input type="text" id="goalInput" placeholder="이루고 싶은 꿈이나 목표를 입력하세요..." onkeydown="if(event.key==='Enter') addGoal()" />
+            <button class="primary" onclick="addGoal()">추가</button>
+          </div>
+
+          <div class="goal-list" id="goalList"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 알람 울림 모달 -->
+  <div class="modal-backdrop" id="alarmModal">
+    <div class="modal-box">
+      <h2>⏰ 기상 알람!</h2>
+      <p id="alarmModalText">설정하신 기상 시간입니다. 상쾌한 하루를 시작하세요!</p>
+      <div class="modal-actions">
+        <button onclick="snoozeAlarm()">5분 뒤 다시 울림</button>
+        <button class="primary" onclick="stopAlarm()">알람 끄기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "my_life_os_v1";
+    const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+    const DISPLAY_DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // 월~일 순서 표시
+
+    const defaultState = {
+      hourlyWage: 10320,
+      includeHolidayPay: true,
+      schedule: {
+        1: { enabled: false, start: "09:00", end: "14:00" },
+        2: { enabled: true,  start: "08:30", end: "14:00" },
+        3: { enabled: true,  start: "08:30", end: "14:00" },
+        4: { enabled: true,  start: "08:30", end: "14:00" },
+        5: { enabled: false, start: "09:00", end: "14:00" },
+        6: { enabled: true,  start: "06:00", end: "19:00" },
+        0: { enabled: false, start: "09:00", end: "14:00" }
+      },
+      cashAsset: 3000000,
+      stocks: [
+        { id: 1, name: "SK하이닉스", qty: 5, avgPrice: 190000, currentPrice: 215000 },
+        { id: 2, name: "S&P 500 ETF", qty: 10, avgPrice: 18500, currentPrice: 20200 }
+      ],
+      alarms: {
+        1: { enabled: true,  time: "08:00" },
+        2: { enabled: true,  time: "07:30" },
+        3: { enabled: true,  time: "07:30" },
+        4: { enabled: true,  time: "07:30" },
+        5: { enabled: true,  time: "08:00" },
+        6: { enabled: true,  time: "05:15" },
+        0: { enabled: false, time: "09:00" }
+      },
+      goals: [
+        { id: 1, text: "전공 기초 탄탄히 다지기", done: false },
+        { id: 2, text: "종잣돈 1,000만 원 모으기", done: false },
+        { id: 3, text: "규칙적인 기상과 운동 루틴 유지하기", done: true }
+      ]
+    };
+
+    let state = loadState();
+    let audioCtx = null;
+    let alarmInterval = null;
+    let lastTriggeredKey = "";
+    let snoozeTimestamp = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          schedule: { ...structuredClone(defaultState.schedule), ...(parsed.schedule || {}) },
+          alarms: { ...structuredClone(defaultState.alarms), ...(parsed.alarms || {}) }
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatWon(num) {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return safe.toLocaleString("ko-KR") + "원";
+    }
+
+    function calcHours(start, end) {
+      if (!start || !end) return 0;
+      const [sh, sm] = start.split(":").map(Number);
+      const [eh, em] = end.split(":").map(Number);
+      if ([sh, sm, eh, em].some(Number.isNaN)) return 0;
+      let startMin = sh * 60 + sm;
+      let endMin = eh * 60 + em;
+      if (endMin <= startMin) {
+        endMin += 24 * 60; // 자정 넘기는 야간 근무 처리
+      }
+      return Math.round(((endMin - startMin) / 60) * 100) / 100;
+    }
+
+    /* ---------------- 알바 일정 & 급여 렌더링 ---------------- */
+    function renderSchedule() {
+      document.getElementById("hourlyWage").value = state.hourlyWage;
+      document.getElementById("includeHolidayPay").checked = state.includeHolidayPay;
+
+      const listEl = document.getElementById("scheduleList");
+      listEl.innerHTML = "";
+
+      let weeklyHours = 0;
+
+      DISPLAY_DAY_ORDER.forEach((dayIdx) => {
+        const item = state.schedule[dayIdx];
+        const hours = item.enabled ? calcHours(item.start, item.end) : 0;
+        weeklyHours += hours;
+
+        const row = document.createElement("div");
+        row.className = "schedule-row" + (item.enabled ? " active" : "");
+        row.innerHTML = `
+          <label class="checkbox-label">
+            <input type="checkbox" ${item.enabled ? "checked" : ""} onchange="toggleWorkDay(${dayIdx}, this.checked)" />
+            <strong>${DAYS[dayIdx]}요일</strong>
+          </label>
+          <div class="time-inputs">
+            <input type="time" value="${item.start}" ${!item.enabled ? "disabled" : ""} onchange="updateWorkTime(${dayIdx}, 'start', this.value)" />
+            <span>~</span>
+            <input type="time" value="${item.end}" ${!item.enabled ? "disabled" : ""} onchange="updateWorkTime(${dayIdx}, 'end', this.value)" />
+          </div>
+          <div class="hours-tag">${hours}시간</div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      const wage = Math.max(0, Number(state.hourlyWage) || 0);
+      let holidayHours = 0;
+      if (state.includeHolidayPay && weeklyHours >= 15) {
+        holidayHours = Math.min(weeklyHours, 40) / 5;
+      }
+
+      const weeklyPay = (weeklyHours + holidayHours) * wage;
+      const monthlyPay = weeklyPay * 4.345;
+
+      document.getElementById("weeklyHoursBadge").textContent = `주 ${weeklyHours.toFixed(1)}시간`;
+      document.getElementById("monthlyPaySummary").textContent = formatWon(monthlyPay);
+      document.getElementById("weeklyPaySub").textContent =
+        `주급 ${formatWon(weeklyPay)}` + (holidayHours > 0 ? ` (주휴 ${holidayHours.toFixed(1)}h 포함)` : "");
+    }
+
+    function updateWageSettings() {
+      const val = parseFloat(document.getElementById("hourlyWage").value);
+      state.hourlyWage = Number.isFinite(val) && val >= 0 ? val : 0;
+      state.includeHolidayPay = document.getElementById("includeHolidayPay").checked;
+      saveState();
+      renderSchedule();
+    }
+
+    function toggleWorkDay(dayIdx, enabled) {
+      state.schedule[dayIdx].enabled = enabled;
+      saveState();
+      renderSchedule();
+    }
+
+    function updateWorkTime(dayIdx, field, value) {
+      state.schedule[dayIdx][field] = value;
+      saveState();
+      renderSchedule();
+    }
+
+    /* ---------------- 자산 & 주식 렌더링 ---------------- */
+    function renderAssets() {
+      document.getElementById("cashAssetInput").value = state.cashAsset;
+      const tbody = document.getElementById("stockTableBody");
+      tbody.innerHTML = "";
+
+      let totalStockInvest = 0;
+      let totalStockEval = 0;
+
+      state.stocks.forEach((stock) => {
+        const invest = stock.qty * stock.avgPrice;
+        const evalVal = stock.qty * stock.currentPrice;
+        const profit = evalVal - invest;
+        const rate = invest > 0 ? (profit / invest) * 100 : 0;
+
+        totalStockInvest += invest;
+        totalStockEval += evalVal;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(stock.name)}</strong></td>
+          <td>${stock.qty}</td>
+          <td>${formatWon(stock.avgPrice)}</td>
+          <td>
+            <input type="number" value="${stock.currentPrice}" min="0" step="any"
+              style="width:95px; text-align:right; padding:4px 6px;"
+              onchange="updateStockCurrentPrice(${stock.id}, this.value)" />
+          </td>
+          <td><strong>${formatWon(evalVal)}</strong></td>
+          <td class="${profit >= 0 ? "profit-pos" : "profit-neg"}">
+            ${profit >= 0 ? "+" : ""}${rate.toFixed(2)}%
+          </td>
+          <td>
+            <button class="danger" style="padding:4px 8px;" onclick="deleteStock(${stock.id})">삭제</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (state.stocks.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:18px;">등록된 보유 주식이 없습니다.</td></tr>`;
+      }
+
+      const cash = Math.max(0, Number(state.cashAsset) || 0);
+      const totalAsset = cash + totalStockEval;
+      const totalProfit = totalStockEval - totalStockInvest;
+      const totalRate = totalStockInvest > 0 ? (totalProfit / totalStockInvest) * 100 : 0;
+
+      const cashRatio = totalAsset > 0 ? (cash / totalAsset) * 100 : 50;
+      const stockRatio = totalAsset > 0 ? (totalStockEval / totalAsset) * 100 : 50;
+
+      document.getElementById("barCash").style.width = `${cashRatio}%`;
+      document.getElementById("barStock").style.width = `${stockRatio}%`;
+      document.getElementById("cashRatioText").textContent = `현금 ${cashRatio.toFixed(1)}%`;
+      document.getElementById("stockRatioText").textContent = `주식 ${stockRatio.toFixed(1)}%`;
+
+      const profitEl = document.getElementById("stockProfitTotal");
+      profitEl.textContent = `${totalProfit >= 0 ? "+" : ""}${formatWon(totalProfit)} (${totalRate.toFixed(2)}%)`;
+      profitEl.className = totalProfit >= 0 ? "profit-pos" : "profit-neg";
+
+      document.getElementById("totalAssetSummary").textContent = formatWon(totalAsset);
+      document.getElementById("assetBreakdownSub").textContent =
+        `현금 ${formatWon(cash)} · 주식 ${formatWon(totalStockEval)}`;
+      document.getElementById("stockReturnBadge").textContent =
+        `${totalRate >= 0 ? "+" : ""}${totalRate.toFixed(1)}%`;
+    }
+
+    function updateCashAsset() {
+      const val = parseFloat(document.getElementById("cashAssetInput").value);
+      state.cashAsset = Number.isFinite(val) && val >= 0 ? val : 0;
+      saveState();
+      renderAssets();
+    }
+
+    function addStock() {
+      const name = document.getElementById("stockName").value.trim();
+      const qty = parseFloat(document.getElementById("stockQty").value);
+      const avgPrice = parseFloat(document.getElementById("stockAvg").value);
+      const currentPrice = parseFloat(document.getElementById("stockCur").value);
+
+      if (!name || !Number.isFinite(qty) || qty <= 0 || !Number.isFinite(avgPrice) || avgPrice < 0 || !Number.isFinite(currentPrice) || currentPrice < 0) {
+        alert("종목명과 올바른 수량·단가·현재가를 입력해 주세요.");
+        return;
+      }
+
+      state.stocks.push({
+        id: Date.now(),
+        name,
+        qty,
+        avgPrice,
+        currentPrice
+      });
+
+      document.getElementById("stockName").value = "";
+      document.getElementById("stockQty").value = "";
+      document.getElementById("stockAvg").value = "";
+      document.getElementById("stockCur").value = "";
+
+      saveState();
+      renderAssets();
+    }
+
+    function updateStockCurrentPrice(id, val) {
+      const price = parseFloat(val);
+      if (!Number.isFinite(price) || price < 0) return;
+      const target = state.stocks.find((s) => s.id === id);
+      if (target) {
+        target.currentPrice = price;
+        saveState();
+        renderAssets();
+      }
+    }
+
+    function deleteStock(id) {
+      state.stocks = state.stocks.filter((s) => s.id !== id);
+      saveState();
+      renderAssets();
+    }
+
+    /* ---------------- 요일별 기상 알람 ---------------- */
+    function renderAlarms() {
+      const listEl = document.getElementById("alarmList");
+      listEl.innerHTML = "";
+      const todayIdx = new Date().getDay();
+
+      DISPLAY_DAY_ORDER.forEach((dayIdx) => {
+        const alarm = state.alarms[dayIdx];
+        const row = document.createElement("div");
+        row.className = "alarm-row" + (alarm.enabled ? " enabled" : "");
+        row.innerHTML = `
+          <div class="alarm-day ${dayIdx === todayIdx ? "today" : ""}">
+            ${DAYS[dayIdx]}요일 ${dayIdx === todayIdx ? "·오늘" : ""}
+          </div>
+          <input type="time" value="${alarm.time}" onchange="updateAlarmTime(${dayIdx}, this.value)" />
+          <label class="switch">
+            <input type="checkbox" ${alarm.enabled ? "checked" : ""} onchange="toggleAlarm(${dayIdx}, this.checked)" />
+            <span class="slider"></span>
+          </label>
+        `;
+        listEl.appendChild(row);
+      });
+
+      updateNextAlarmSummary();
+    }
+
+    function toggleAlarm(dayIdx, enabled) {
+      state.alarms[dayIdx].enabled = enabled;
+      saveState();
+      renderAlarms();
+    }
+
+    function updateAlarmTime(dayIdx, time) {
+      state.alarms[dayIdx].time = time;
+      saveState();
+      renderAlarms();
+    }
+
+    function updateNextAlarmSummary() {
+      const now = new Date();
+      const todayIdx = now.getDay();
+      const todayAlarm = state.alarms[todayIdx];
+
+      document.getElementById("todayAlarmSub").textContent = todayAlarm.enabled
+        ? `오늘(${DAYS[todayIdx]}) 알람: ${todayAlarm.time}`
+        : `오늘(${DAYS[todayIdx]}) 알람 꺼짐`;
+
+      let nearestDiffMs = Infinity;
+      let nearestLabel = "설정 없음";
+
+      for (let offset = 0; offset < 7; offset++) {
+        const checkDay = (todayIdx + offset) % 7;
+        const alarm = state.alarms[checkDay];
+        if (!alarm || !alarm.enabled || !alarm.time) continue;
+
+        const [h, m] = alarm.time.split(":").map(Number);
+        const target = new Date(now);
+        target.setDate(now.getDate() + offset);
+        target.setHours(h, m, 0, 0);
+
+        const diff = target.getTime() - now.getTime();
+        if (diff > 0 && diff < nearestDiffMs) {
+          nearestDiffMs = diff;
+          nearestLabel = `${DAYS[checkDay]}요일 ${alarm.time}`;
+        }
+      }
+
+      document.getElementById("nextAlarmSummary").textContent = nearestLabel;
+
+      if (Number.isFinite(nearestDiffMs)) {
+        const totalMins = Math.floor(nearestDiffMs / 60000);
+        const hrs = Math.floor(totalMins / 60);
+        const mins = totalMins % 60;
+        document.getElementById("alarmCountdownBadge").textContent =
+          hrs > 0 ? `${hrs}시간 ${mins}분 후` : `${mins}분 후`;
+      } else {
+        document.getElementById("alarmCountdownBadge").textContent = "꺼짐";
+      }
+    }
+
+    function playBeepSequence() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.16);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.16 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.16);
+          osc.stop(audioCtx.currentTime + idx * 0.16 + 0.36);
+        });
+      } catch (e) {
+        console.warn("오디오 재생 제한:", e);
+      }
+    }
+
+    function triggerAlarmModal(reasonText) {
+      document.getElementById("alarmModalText").textContent = reasonText;
+      document.getElementById("alarmModal").classList.add("open");
+      playBeepSequence();
+      if (alarmInterval) clearInterval(alarmInterval);
+      alarmInterval = setInterval(playBeepSequence, 2200);
+    }
+
+    function testAlarmSound() {
+      triggerAlarmModal("알람음 테스트 중입니다. 정시가 되면 이 화면과 소리가 울립니다.");
+    }
+
+    function stopAlarm() {
+      document.getElementById("alarmModal").classList.remove("open");
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+      snoozeTimestamp = null;
+    }
+
+    function snoozeAlarm() {
+      stopAlarm();
+      snoozeTimestamp = Date.now() + 5 * 60 * 1000;
+    }
+
+    /* ---------------- 꿈 & 목표 로드맵 ---------------- */
+    function renderGoals() {
+      const listEl = document.getElementById("goalList");
+      listEl.innerHTML = "";
+
+      state.goals.forEach((goal) => {
+        const div = document.createElement("div");
+        div.className = "goal-item" + (goal.done ? " done" : "");
+        div.innerHTML = `
+          <label class="checkbox-label" style="flex:1;">
+            <input type="checkbox" ${goal.done ? "checked" : ""} onchange="toggleGoal(${goal.id})" />
+            <span>${escapeHtml(goal.text)}</span>
+          </label>
+          <button class="danger" style="padding:4px 8px;" onclick="deleteGoal(${goal.id})">삭제</button>
+        `;
+        listEl.appendChild(div);
+      });
+
+      const total = state.goals.length;
+      const doneCount = state.goals.filter((g) => g.done).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById("goalCountBadge").textContent = `${doneCount} / ${total}`;
+      document.getElementById("goalPercentSummary").textContent = `${pct}%`;
+    }
+
+    function addGoal() {
+      const input = document.getElementById("goalInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.goals.push({ id: Date.now(), text, done: false });
+      input.value = "";
+      saveState();
+      renderGoals();
+    }
+
+    function toggleGoal(id) {
+      const target = state.goals.find((g) => g.id === id);
+      if (target) {
+        target.done = !target.done;
+        saveState();
+        renderGoals();
+      }
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter((g) => g.id !== id);
+      saveState();
+      renderGoals();
+    }
+
+    /* ---------------- 시계 및 알람 감시 루프 ---------------- */
+    function tickClock() {
+      const now = new Date();
+      const dayName = DAYS[now.getDay()];
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+
+      document.getElementById("liveClock").textContent = `${dayName}요일 ${hh}:${mm}:${ss}`;
+
+      // 매분 00초마다 알람 시각 체크
+      const currentHM = `${hh}:${mm}`;
+      const todayKey = `${now.toDateString()}_${currentHM}`;
+      const todayAlarm = state.alarms[now.getDay()];
+
+      if (todayAlarm && todayAlarm.enabled && todayAlarm.time === currentHM && ss === "00" && lastTriggeredKey !== todayKey) {
+        lastTriggeredKey = todayKey;
+        triggerAlarmModal(`${dayName}요일 기상 시간(${currentHM})입니다!`);
+      }
+
+      if (snoozeTimestamp && Date.now() >= snoozeTimestamp) {
+        snoozeTimestamp = null;
+        triggerAlarmModal("스누즈(5분) 알람이 다시 울립니다!");
+      }
+
+      if (ss === "00") {
+        updateNextAlarmSummary();
+      }
+    }
+
+    /* ---------------- 데이터 백업 / 복원 / 초기화 ---------------- */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `my-life-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = { ...structuredClone(defaultState), ...parsed };
+          saveState();
+          initAll();
+          alert("데이터를 성공적으로 불러왔습니다.");
+        } catch (err) {
+          alert("올바른 백업 JSON 파일이 아닙니다.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetAllData() {
+      if (!confirm("모든 알바 일정, 자산, 알람, 목표 데이터를 기본값으로 초기화할까요?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(defaultState);
+      initAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function initAll() {
+      renderSchedule();
+      renderAssets();
+      renderAlarms();
+      renderGoals();
+      tickClock();
+    }
+
+    initAll();
+    setInterval(tickClock, 1000);
+  </script>
+</body>
+</html>
